@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Results - SkyEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4e7e7 0%, #e8d4d4 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .search-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-info {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .search-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-label {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .search-value {
+            color: #2d3748;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .modify-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .results-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .results-header h1 {
+            color: #2d3748;
+            font-size: 2rem;
+        }
+
+        .results-count {
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .flights-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .flight-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .airline-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .airline-logo {
+            font-size: 2rem;
+        }
+
+        .airline-details h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+        }
+
+        .flight-number {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .seats-available {
+            padding: 0.5rem 1rem;
+            background: #c6f6d5;
+            color: #22543d;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .flight-route {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .route-point {
+            text-align: center;
+        }
+
+        .route-time {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .route-code {
+            color: #3b9ee6;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .route-city {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .route-line {
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        .duration {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .flight-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .flight-details {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        .detail-value {
+            color: #2d3748;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .select-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .no-flights {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .no-flights h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .no-flights p {
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SkyEase</div>
+    </nav>
+
+    <div class="container">
+        <div class="search-summary">
+            <div class="search-info">
+                <div class="search-item">
+                    <span class="search-label">From</span>
+                    <span class="search-value">{{ origin }}</span>
+                </div>
+                <div style="font-size: 2rem; color: #3b9ee6;">→</div>
+                <div class="search-item">
+                    <span class="search-label">To</span>
+                    <span class="search-value">{{ destination }}</span>
+                </div>
+                <div class="search-item">
+                    <span class="search-label">Date</span>
+                    <span class="search-value">{{ date }}</span>
+                </div>
+                <div class="search-item">
+                    <span class="search-label">Passengers</span>
+                    <span class="search-value">{{ passengers }}</span>
+                </div>
+            </div>
+            <a href="/flights/search" class="modify-btn">Modify Search</a>
+        </div>
+
+        <div class="results-header">
+            <h1>Available Flights</h1>
+            <p class="results-count">Found {{ flights|length }} flight(s)</p>
+        </div>
+
+        <div class="flights-list">
+            {% if flights %}
+                {% for flight in flights %}
+                <div class="flight-card">
+                    <div class="flight-header">
+                        <div class="airline-info">
+                            <div class="airline-logo">✈️</div>
+                            <div class="airline-details">
+                                <h3>{{ flight.AirlineName }}</h3>
+                                <div class="flight-number">{{ flight.FlightNumber }}</div>
+                            </div>
+                        </div>
+                        <div class="seats-available">
+                            {{ flight.AvailableSeats }} seats available
+                        </div>
+                    </div>
+
+                    <div class="flight-route">
+                        <div class="route-point">
+                            <div class="route-time">{{ flight.DepartureDateTime.strftime('%H:%M') }}</div>
+                            <div class="route-code">{{ flight.OriginCode }}</div>
+                            <div class="route-city">{{ flight.OriginCity }}</div>
+                        </div>
+
+                        <div class="route-line">
+                            <div style="font-size: 1.5rem;">✈️</div>
+                            <div class="duration">{{ flight.ScheduledDuration }}</div>
+                        </div>
+
+                        <div class="route-point">
+                            <div class="route-time">{{ flight.ArrivalDateTime.strftime('%H:%M') }}</div>
+                            <div class="route-code">{{ flight.DestCode }}</div>
+                            <div class="route-city">{{ flight.DestCity }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flight-footer">
+                        <div class="flight-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Departure</span>
+                                <span class="detail-value">{{ flight.DepartureDateTime.strftime('%b %d, %Y') }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Capacity</span>
+                                <span class="detail-value">{{ flight.SeatCapacity }} seats</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status</span>
+                                <span class="detail-value">{{ flight.Status }}</span>
+                            </div>
+                        </div>
+                        <button class="select-btn" onclick="window.location.href='/user/book-flight/{{ flight.InstanceID }}'">
+                            Book This Flight →
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-flights">
+                    <h2>No Flights Found</h2>
+                    <p>We couldn't find any flights matching your search criteria. Please try different dates or routes.</p>
+                    <a href="/flights/search" class="modify-btn">Try Another Search</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

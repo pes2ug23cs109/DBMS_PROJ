@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Flights - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(59, 158, 230, 0.1);
+            color: white;
+            border-left-color: #3b9ee6;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .top-bar .subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .function-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .flights-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .flight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .flight-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .type-badge {
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .international {
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+        }
+
+        .domestic {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .flight-route {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .route-point {
+            text-align: center;
+        }
+
+        .route-city {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .route-country {
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: #3b9ee6;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SkyEase</div>
+        <ul class="nav-menu">
+            <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+            <li><a href="/admin/bookings">🎫 All Bookings</a></li>
+            <li><a href="/admin/flights">✈️ All Flights</a></li>
+            <li><a href="/admin/passengers">👥 Passengers</a></li>
+            <li><a href="/admin/revenue">💰 Revenue</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Functions</li>
+            <li><a href="/admin/passenger-ages">🎂 Passenger Ages</a></li>
+            <li><a href="/admin/baggage-weights">🧳 Baggage Weights</a></li>
+            <li><a href="/admin/international-flights" class="active">🌍 International Flights</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Procedures</li>
+            <li><a href="/admin/airline-revenue-report">📈 Revenue Report</a></li>
+            <li><a href="/admin/create-booking">➕ Create Booking</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Flight Types: International vs Domestic</h1>
+            <p class="subtitle">Classified using IsInternationalFlight() function</p>
+            <span class="function-badge">🔧 MySQL Function: IsInternationalFlight(FlightID)</span>
+        </div>
+
+        <div class="flights-grid">
+            {% for flight in flights %}
+            <div class="flight-card">
+                <div class="flight-header">
+                    <div>
+                        <div class="flight-title">{{ flight.FlightNumber }}</div>
+                        <div style="color: #718096; margin-top: 0.25rem;">{{ flight.AirlineName }}</div>
+                    </div>
+                    {% if flight.IsInternational %}
+                        <span class="type-badge international">🌍 International</span>
+                    {% else %}
+                        <span class="type-badge domestic">🏠 Domestic</span>
+                    {% endif %}
+                </div>
+
+                <div class="flight-route">
+                    <div class="route-point">
+                        <div class="route-city">{{ flight.OriginCity }}</div>
+                        <div class="route-country">{{ flight.OriginCountry }}</div>
+                    </div>
+                    
+                    <div class="arrow">✈️</div>
+                    
+                    <div class="route-point">
+                        <div class="route-city">{{ flight.DestCity }}</div>
+                        <div class="route-country">{{ flight.DestCountry }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

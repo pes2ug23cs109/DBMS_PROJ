@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Analytics - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem 0;
+        }
+
+        .logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(59, 158, 230, 0.1);
+            color: white;
+            border-left-color: #3b9ee6;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            color: #2d3748;
+            font-size: 2rem;
+        }
+
+        .revenue-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .airline-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .airline-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .airline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .airline-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .airline-icon {
+            font-size: 2.5rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #f3e8ff 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .no-data h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .total-revenue {
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(59, 158, 230, 0.3);
+        }
+
+        .total-revenue h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .total-revenue .amount {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SkyEase</div>
+        <ul class="nav-menu">
+            <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+            <li><a href="/admin/bookings">🎫 All Bookings</a></li>
+            <li><a href="/admin/flights">✈️ All Flights</a></li>
+            <li><a href="/admin/passengers">👥 Passengers</a></li>
+            <li><a href="/admin/revenue" class="active">💰 Revenue</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Revenue Analytics by Airline</h1>
+        </div>
+
+        {% set total_revenue = 0 %}
+        {% set total_bookings = 0 %}
+        {% for airline in revenue_data %}
+            {% set total_revenue = total_revenue + (airline.TotalRevenue or 0) %}
+            {% set total_bookings = total_bookings + (airline.TotalBookings or 0) %}
+        {% endfor %}
+        
+        {% if total_revenue > 0 %}
+        <div class="total-revenue">
+            <h2>Total Revenue (All Airlines)</h2>
+            <div class="amount">₹{{ "%.2f"|format(total_revenue) }}</div>
+            <p style="margin-top: 0.5rem;">From {{ total_bookings }} total bookings</p>
+        </div>
+        {% endif %}
+
+        <div class="revenue-grid">
+            {% if revenue_data %}
+                {% for airline in revenue_data %}
+                <div class="airline-card">
+                    <div class="airline-header">
+                        <div class="airline-name">{{ airline.AirlineName }}</div>
+                        <div class="airline-icon">✈️</div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-value">{{ airline.TotalBookings or 0 }}</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+
+                        <div class="stat-box">
+                            {% set revenue = airline.TotalRevenue or 0 %}
+                            <div class="stat-value">₹{{ "%.2f"|format(revenue) }}</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+
+                        <div class="stat-box">
+                            {% set bookings = airline.TotalBookings or 0 %}
+                            {% set rev = airline.TotalRevenue or 0 %}
+                            {% if bookings > 0 and rev > 0 %}
+                                <div class="stat-value">₹{{ "%.2f"|format(rev / bookings) }}</div>
+                            {% else %}
+                                <div class="stat-value">₹0.00</div>
+                            {% endif %}
+                            <div class="stat-label">Avg per Booking</div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-data">
+                    <h2>No Revenue Data Available</h2>
+                    <p>There are no successful payments recorded yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

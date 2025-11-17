@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SkyEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4e7e7 0%, #e8d4d4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .signup-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .signup-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .signup-box h2 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .signup-box p {
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b9ee6;
+            box-shadow: 0 0 0 3px rgba(59, 158, 230, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            color: #718096;
+            margin-top: 0.25rem;
+            font-size: 0.85rem;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+        }
+
+        .strength-weak { background: #f56565; width: 33%; }
+        .strength-medium { background: #ed8936; width: 66%; }
+        .strength-strong { background: #48bb78; width: 100%; }
+
+        .signup-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #3b9ee6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            color: #2c5282;
+            font-size: 0.9rem;
+        }
+
+        .info-box ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            border-color: #3b9ee6;
+            background: #f7fafc;
+        }
+
+        .role-card.selected {
+            border-color: #3b9ee6;
+            background: #ebf8ff;
+        }
+
+        .role-card input[type="radio"] {
+            display: none;
+        }
+
+        .role-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .role-desc {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+
+        .passenger-section {
+            display: block;
+        }
+
+        .passenger-section.hidden {
+            display: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SkyEase</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="signup-container">
+        <div class="signup-box">
+            <h2>Create Account</h2>
+            <p>Join SkyEase and start your journey</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/signup" id="signupForm">
+                <div class="form-group">
+                    <label>Account Type</label>
+                    <div class="role-cards">
+                        <label class="role-card selected" data-role="Customer">
+                            <input type="radio" name="role" value="Customer" checked>
+                            <div class="role-icon">👤</div>
+                            <div class="role-name">Customer</div>
+                            <div class="role-desc">Book flights</div>
+                        </label>
+                        <label class="role-card" data-role="Admin">
+                            <input type="radio" name="role" value="Admin">
+                            <div class="role-icon">👨‍💼</div>
+                            <div class="role-name">Admin</div>
+                            <div class="role-desc">Manage system</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name (for User Account)</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required minlength="4">
+                    <small>Must be at least 4 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+                </div>
+
+                <!-- Passenger Details (Only for Customer) -->
+                <div id="passengerDetails" class="passenger-section">
+                    <h3 style="color: #2d3748; margin: 2rem 0 1rem 0; padding-top: 2rem; border-top: 2px solid #e2e8f0;">
+                        ✈️ Passenger Information (Required for Booking)
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="first_name" placeholder="John" class="passenger-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input type="text" id="last_name" name="last_name" placeholder="Doe" class="passenger-field">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input type="date" id="date_of_birth" name="date_of_birth" class="passenger-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" class="passenger-field">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" id="nationality" name="nationality" placeholder="e.g., Indian" class="passenger-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passport_number">Passport Number</label>
+                            <input type="text" id="passport_number" name="passport_number" placeholder="e.g., P1234567" class="passenger-field">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91-9876543210">
+                    </div>
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+            </form>
+
+            <a href="/login" class="back-link">Already have an account? Login →</a>
+
+            <div class="info-box">
+                <strong>📋 Account Information:</strong>
+                <ul>
+                    <li>Your email will be used for login</li>
+                    <li>Choose a password (min 4 characters)</li>
+                    <li>Customer accounts can book flights</li>
+                    <li>Admin accounts can manage the system</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Role card selection and passenger fields toggle
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+                
+                // Show/hide passenger details based on role
+                const role = this.dataset.role;
+                const passengerSection = document.getElementById('passengerDetails');
+                const passengerFields = document.querySelectorAll('.passenger-field');
+                
+                if (role === 'Customer') {
+                    passengerSection.classList.remove('hidden');
+                    // Make passenger fields required
+                    passengerFields.forEach(field => {
+                        field.setAttribute('required', 'required');
+                    });
+                } else {
+                    passengerSection.classList.add('hidden');
+                    // Remove required from passenger fields
+                    passengerFields.forEach(field => {
+                        field.removeAttribute('required');
+                    });
+                }
+            });
+        });
+
+        // Password match validation
+        const confirmPassword = document.getElementById('confirm_password');
+        const passwordInput = document.getElementById('password');
+        const form = document.getElementById('signupForm');
+
+        form.addEventListener('submit', function(e) {
+            if (passwordInput.value !== confirmPassword.value) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                confirmPassword.focus();
+                return false;
+            }
+            
+            // Validate passenger fields for Customer
+            const selectedRole = document.querySelector('input[name="role"]:checked').value;
+            if (selectedRole === 'Customer') {
+                const requiredFields = [
+                    { id: 'first_name', label: 'First Name' },
+                    { id: 'last_name', label: 'Last Name' },
+                    { id: 'date_of_birth', label: 'Date of Birth' },
+                    { id: 'gender', label: 'Gender' },
+                    { id: 'nationality', label: 'Nationality' },
+                    { id: 'passport_number', label: 'Passport Number' }
+                ];
+                
+                for (let field of requiredFields) {
+                    const input = document.getElementById(field.id);
+                    if (!input.value.trim()) {
+                        e.preventDefault();
+                        alert(field.label + ' is required for Customer accounts');
+                        input.focus();
+                        return false;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

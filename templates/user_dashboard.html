@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - SkyEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4e7e7 0%, #e8d4d4 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-name {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.5rem;
+            background: #e53e3e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .bookings-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .booking-ref {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-pending {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .status-cancelled {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .flight-info {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .airport {
+            text-align: center;
+        }
+
+        .airport-code {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .airport-city {
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+
+        .flight-line {
+            flex: 1;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        .plane-icon {
+            font-size: 1.5rem;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .no-bookings h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .no-bookings p {
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .book-flight-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .book-flight-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SkyEase</div>
+        <div class="nav-right">
+            <span class="user-name">👤 {{ session.name }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="header-actions">
+            <div class="header">
+                <h1>My Bookings</h1>
+                <p>View and manage all your flight reservations</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <a href="/flights/available" class="book-flight-btn" style="background: linear-gradient(90deg, #8b5cf6, #ec4899);">🔍 Browse Flights</a>
+                <a href="/flights/search" class="book-flight-btn">✈️ Book New Flight</a>
+            </div>
+        </div>
+
+        <div class="bookings-grid">
+            {% if bookings %}
+                {% for booking in bookings %}
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div>
+                            <div class="booking-ref">{{ booking.BookingReference }}</div>
+                            <div style="color: #718096; margin-top: 0.25rem;">{{ booking.AirlineName }} - {{ booking.FlightNumber }}</div>
+                        </div>
+                        <span class="status-badge status-{{ booking.BookingStatus.lower() }}">
+                            {{ booking.BookingStatus }}
+                        </span>
+                    </div>
+
+                    <div class="flight-info">
+                        <div class="airport">
+                            <div class="airport-code">{{ booking.OriginCode }}</div>
+                            <div class="airport-city">{{ booking.OriginCity }}</div>
+                        </div>
+                        
+                        <div class="flight-line">
+                            <div class="plane-icon">✈️</div>
+                            <div style="font-size: 0.85rem; margin-top: 0.5rem;">
+                                {{ booking.DepartureDateTime.strftime('%b %d, %Y') }}
+                            </div>
+                        </div>
+                        
+                        <div class="airport">
+                            <div class="airport-code">{{ booking.DestCode }}</div>
+                            <div class="airport-city">{{ booking.DestCity }}</div>
+                        </div>
+                    </div>
+
+                    <div class="booking-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Passenger</span>
+                            <span class="detail-value">{{ booking.FirstName }} {{ booking.LastName }}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Class</span>
+                            <span class="detail-value">{{ booking.CabinClass }}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Seat</span>
+                            <span class="detail-value">{{ booking.SeatNumberPrinted or 'TBA' }}</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Amount</span>
+                            <span class="detail-value">{{ booking.Currency }} {{ "%.2f"|format(booking.TotalAmount) }}</span>
+                        </div>
+                    </div>
+
+                    <a href="/user/booking/{{ booking.BookingID }}" class="view-btn">View Full Details →</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-bookings">
+                    <h2>No Bookings Yet</h2>
+                    <p>You haven't made any flight bookings yet. Start planning your journey!</p>
+                    <a href="/flights/search" class="view-btn">Search Flights</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Revenue Report - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(59, 158, 230, 0.1);
+            color: white;
+            border-left-color: #3b9ee6;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .procedure-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b9ee6;
+        }
+
+        .generate-btn {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        .result-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .result-header h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-header .airline-name {
+            color: #3b9ee6;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #f3e8ff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SkyEase</div>
+        <ul class="nav-menu">
+            <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+            <li><a href="/admin/bookings">🎫 All Bookings</a></li>
+            <li><a href="/admin/flights">✈️ All Flights</a></li>
+            <li><a href="/admin/passengers">👥 Passengers</a></li>
+            <li><a href="/admin/revenue">💰 Revenue</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Functions</li>
+            <li><a href="/admin/passenger-ages">🎂 Passenger Ages</a></li>
+            <li><a href="/admin/baggage-weights">🧳 Baggage Weights</a></li>
+            <li><a href="/admin/international-flights">🌍 International Flights</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Procedures</li>
+            <li><a href="/admin/airline-revenue-report" class="active">📈 Revenue Report</a></li>
+            <li><a href="/admin/create-booking">➕ Create Booking</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Airline Revenue Report</h1>
+            <span class="procedure-badge">📋 Stored Procedure: GetAirlineRevenue(AirlineID, StartDate, EndDate)</span>
+        </div>
+
+        <div class="form-card">
+            <h3 style="color: #2d3748; margin-bottom: 1rem;">Generate Revenue Report</h3>
+            <form method="POST" class="form-grid">
+                <div class="form-group">
+                    <label>Airline</label>
+                    <select name="airline_id" required>
+                        <option value="">Select Airline</option>
+                        {% for airline in airlines %}
+                        <option value="{{ airline.AirlineID }}">{{ airline.Name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" name="start_date" value="2025-09-01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" name="end_date" value="2025-09-30" required>
+                </div>
+
+                <button type="submit" class="generate-btn">📊 Generate Report</button>
+            </form>
+        </div>
+
+        {% if revenue_data %}
+        <div class="result-card">
+            <div class="result-header">
+                <h2>Revenue Report</h2>
+                <div class="airline-name">{{ airline_name }}</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value">{{ revenue_data.TotalBookings or 0 }}</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value">{{ revenue_data.Currency }} {{ "%.2f"|format(revenue_data.TotalRevenue or 0) }}</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value">{{ revenue_data.Currency }} {{ "%.2f"|format(revenue_data.AvgBookingValue or 0) }}</div>
+                    <div class="stat-label">Average Booking Value</div>
+                </div>
+            </div>
+        </div>
+        {% elif request.method == 'POST' %}
+        <div class="result-card">
+            <div class="no-data">
+                <h3>No Revenue Data Found</h3>
+                <p>No successful payments found for {{ airline_name }} in the selected date range.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

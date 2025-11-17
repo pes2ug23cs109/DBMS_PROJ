@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Booking - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(59, 158, 230, 0.1);
+            color: white;
+            border-left-color: #3b9ee6;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .procedure-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .form-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 900px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 0.9rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b9ee6;
+            box-shadow: 0 0 0 3px rgba(59, 158, 230, 0.1);
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1.2rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border-left: 4px solid #3b9ee6;
+        }
+
+        .info-box h4 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SkyEase</div>
+        <ul class="nav-menu">
+            <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+            <li><a href="/admin/bookings">🎫 All Bookings</a></li>
+            <li><a href="/admin/flights">✈️ All Flights</a></li>
+            <li><a href="/admin/passengers">👥 Passengers</a></li>
+            <li><a href="/admin/revenue">💰 Revenue</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Functions</li>
+            <li><a href="/admin/passenger-ages">🎂 Passenger Ages</a></li>
+            <li><a href="/admin/baggage-weights">🧳 Baggage Weights</a></li>
+            <li><a href="/admin/international-flights">🌍 International Flights</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Procedures</li>
+            <li><a href="/admin/airline-revenue-report">📈 Revenue Report</a></li>
+            <li><a href="/admin/create-booking" class="active">➕ Create Booking</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Create New Booking</h1>
+            <span class="procedure-badge">📋 Stored Procedure: BookFlight(UserID, PassengerID, InstanceID, FareClassID, Amount, Currency)</span>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+            <h3 style="color: #2d3748; margin-bottom: 1.5rem;">Booking Information</h3>
+            
+            <form method="POST" class="form-grid">
+                <div class="form-group">
+                    <label>User Account</label>
+                    <select name="user_id" required>
+                        <option value="">Select User</option>
+                        {% for user in users %}
+                        <option value="{{ user.UserID }}">{{ user.Name }} ({{ user.Role }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Passenger</label>
+                    <select name="passenger_id" required>
+                        <option value="">Select Passenger</option>
+                        {% for passenger in passengers %}
+                        <option value="{{ passenger.PassengerID }}">{{ passenger.FirstName }} {{ passenger.LastName }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Flight Instance</label>
+                    <select name="instance_id" required>
+                        <option value="">Select Flight</option>
+                        {% for instance in instances %}
+                        <option value="{{ instance.InstanceID }}">
+                            {{ instance.FlightNumber }} - {{ instance.AirlineName }} 
+                            ({{ instance.DepartureDateTime.strftime('%b %d, %Y %H:%M') }}) - {{ instance.Status }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Fare Class</label>
+                    <select name="fare_class_id" required>
+                        <option value="">Select Fare Class</option>
+                        {% for fare in fare_classes %}
+                        <option value="{{ fare.FareClassID }}">{{ fare.Code }} - {{ fare.CabinClass }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount" step="0.01" min="0" placeholder="8500.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Currency</label>
+                    <select name="currency" required>
+                        <option value="INR" selected>INR (Indian Rupee)</option>
+                        <option value="USD">USD (US Dollar)</option>
+                        <option value="EUR">EUR (Euro)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">✈️ Create Booking</button>
+            </form>
+
+            <div class="info-box">
+                <h4>ℹ️ About This Feature</h4>
+                <p>This form calls the <strong>BookFlight</strong> stored procedure which automatically:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Generates a unique booking reference</li>
+                    <li>Creates the booking record</li>
+                    <li>Automatically generates a ticket</li>
+                    <li>Creates a boarding pass</li>
+                    <li>Triggers reservation creation via database trigger</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

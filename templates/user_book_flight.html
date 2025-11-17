@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Flight - SkyEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4e7e7 0%, #e8d4d4 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-name {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .flight-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .flight-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .flight-header h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .airline-name {
+            color: #3b9ee6;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .flight-route {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ebf8ff 0%, #f3e8ff 100%);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .airport {
+            text-align: center;
+        }
+
+        .airport-code {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .airport-city {
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .flight-time {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-top: 0.25rem;
+        }
+
+        .arrow {
+            font-size: 2.5rem;
+            color: #3b9ee6;
+        }
+
+        .flight-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-label {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .booking-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .booking-form h2 {
+            color: #2d3748;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b9ee6;
+            box-shadow: 0 0 0 3px rgba(59, 158, 230, 0.1);
+        }
+
+        .fare-options {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fare-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .fare-option:hover {
+            border-color: #3b9ee6;
+            background: #f7fafc;
+        }
+
+        .fare-option input[type="radio"] {
+            display: none;
+        }
+
+        .fare-option input[type="radio"]:checked + .fare-content {
+            border-left: 4px solid #3b9ee6;
+        }
+
+        .fare-content {
+            padding-left: 1rem;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .fare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .fare-name {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .fare-price {
+            font-weight: bold;
+            color: #3b9ee6;
+            font-size: 1.2rem;
+        }
+
+        .fare-details {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #3b9ee6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .seats-available {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SkyEase</div>
+        <div class="nav-right">
+            <span class="user-name">👤 {{ session.name }}</span>
+            <a href="/logout" style="color: #e53e3e; text-decoration: none; font-weight: 500;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flight-summary">
+            <div class="flight-header">
+                <h1>{{ flight.FlightNumber }}</h1>
+                <div class="airline-name">{{ flight.AirlineName }}</div>
+                <span class="seats-available">{{ available_seats }} seats available</span>
+            </div>
+
+            <div class="flight-route">
+                <div class="airport">
+                    <div class="airport-code">{{ flight.OriginCode }}</div>
+                    <div class="airport-city">{{ flight.OriginCity }}</div>
+                    <div class="flight-time">{{ flight.DepartureDateTime.strftime('%b %d, %Y %H:%M') }}</div>
+                </div>
+                
+                <div class="arrow">✈️</div>
+                
+                <div class="airport">
+                    <div class="airport-code">{{ flight.DestCode }}</div>
+                    <div class="airport-city">{{ flight.DestCity }}</div>
+                    <div class="flight-time">{{ flight.ArrivalDateTime.strftime('%b %d, %Y %H:%M') }}</div>
+                </div>
+            </div>
+
+            <div class="flight-info-grid">
+                <div class="info-box">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value">{{ flight.ScheduledDuration }}</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Gate</div>
+                    <div class="info-value">{{ flight.Gate }}</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Status</div>
+                    <div class="info-value">{{ flight.Status }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h2>Complete Your Booking</h2>
+
+            <form method="POST" action="/user/confirm-booking">
+                <input type="hidden" name="instance_id" value="{{ flight.InstanceID }}">
+
+                <div class="form-group">
+                    <label>Select Passenger</label>
+                    <select name="passenger_id" required>
+                        <option value="">Choose passenger</option>
+                        {% for passenger in passengers %}
+                        <option value="{{ passenger.PassengerID }}">
+                            {{ passenger.FirstName }} {{ passenger.LastName }} ({{ passenger.PassportNumber }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Fare Class</label>
+                    <div class="fare-options">
+                        {% set prices = {'1': '₹8,500', '2': '₹12,500', '3': '₹15,000', '4': '₹74,500', '5': '₹1,20,000'} %}
+                        {% for fare in fare_classes %}
+                        <label class="fare-option">
+                            <input type="radio" name="fare_class_id" value="{{ fare.FareClassID }}" required>
+                            <div class="fare-content">
+                                <div class="fare-header">
+                                    <span class="fare-name">{{ fare.CabinClass }} ({{ fare.Code }})</span>
+                                    <span class="fare-price">{{ prices[fare.FareClassID|string] }}</span>
+                                </div>
+                                <div class="fare-details">{{ fare.Rules }}</div>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="book-btn">🎫 Confirm Booking & Pay</button>
+            </form>
+
+            <a href="/flights/search" class="back-link">← Back to Search</a>
+        </div>
+    </div>
+
+    <script>
+        // Highlight selected fare option
+        document.querySelectorAll('.fare-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.fare-option').forEach(opt => {
+                    opt.style.borderColor = '#e2e8f0';
+                    opt.style.background = 'white';
+                });
+                this.style.borderColor = '#3b9ee6';
+                this.style.background = '#f7fafc';
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+    </script>
+</body>
+</html>

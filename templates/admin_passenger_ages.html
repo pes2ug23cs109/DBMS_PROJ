@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Ages - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(59, 158, 230, 0.1);
+            color: white;
+            border-left-color: #3b9ee6;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .top-bar .subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .function-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+        }
+
+        thead th {
+            padding: 1.2rem;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        tbody td {
+            padding: 1.2rem;
+            color: #2d3748;
+        }
+
+        .age-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: #bee3f8;
+            color: #2c5282;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">SkyEase</div>
+        <ul class="nav-menu">
+            <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+            <li><a href="/admin/bookings">🎫 All Bookings</a></li>
+            <li><a href="/admin/flights">✈️ All Flights</a></li>
+            <li><a href="/admin/passengers">👥 Passengers</a></li>
+            <li><a href="/admin/revenue">💰 Revenue</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Functions</li>
+            <li><a href="/admin/passenger-ages" class="active">🎂 Passenger Ages</a></li>
+            <li><a href="/admin/baggage-weights">🧳 Baggage Weights</a></li>
+            <li><a href="/admin/international-flights">🌍 International Flights</a></li>
+            <li style="margin-top: 1rem; padding: 0 2rem; color: #a0aec0; font-size: 0.85rem; text-transform: uppercase;">Procedures</li>
+            <li><a href="/admin/airline-revenue-report">📈 Revenue Report</a></li>
+            <li><a href="/admin/create-booking">➕ Create Booking</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Passenger Ages</h1>
+            <p class="subtitle">Calculated using GetPassengerAge() function</p>
+            <span class="function-badge">🔧 MySQL Function: GetPassengerAge(PassengerID)</span>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Nationality</th>
+                        <th>Age (Years)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for passenger in passengers %}
+                    <tr>
+                        <td><strong>{{ passenger.PassengerID }}</strong></td>
+                        <td>{{ passenger.FirstName }} {{ passenger.LastName }}</td>
+                        <td>{{ passenger.DateOfBirth.strftime('%b %d, %Y') }}</td>
+                        <td>{{ passenger.Gender }}</td>
+                        <td>{{ passenger.Nationality }}</td>
+                        <td><span class="age-badge">{{ passenger.Age }} years</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

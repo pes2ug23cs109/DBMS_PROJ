@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyEase - Your Journey Starts Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4e7e7 0%, #e8d4d4 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b9ee6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23b8d4d4" width="1200" height="600"/><path fill="%23a0c0c0" opacity="0.3" d="M0 300L100 250L200 280L300 240L400 290L500 260L600 300L700 270L800 310L900 280L1000 320L1100 290L1200 330V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-tagline {
+            color: #ff9f5a;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-gradient {
+            font-size: 4rem;
+            background: linear-gradient(90deg, #3b9ee6 0%, #8b5cf6 50%, #ff9f5a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-top: 1rem;
+            max-width: 700px;
+        }
+
+        /* Search Box */
+        .search-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: -80px auto 3rem;
+            max-width: 1100px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group input {
+            padding: 0.9rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b9ee6;
+            box-shadow: 0 0 0 3px rgba(59, 158, 230, 0.1);
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            padding: 1.2rem;
+            background: linear-gradient(90deg, #3b9ee6 0%, #8b5cf6 50%, #ff9f5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        /* Features */
+        .features {
+            padding: 3rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-text {
+            color: #3b9ee6;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Login Section */
+        .login-section {
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+
+        .login-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(90deg, #3b9ee6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 158, 230, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1, .hero-gradient {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SkyEase</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/flights/available">Browse Flights</a></li>
+            <li><a href="/flights/search">Search Flights</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-tagline">✈️ Adventures await in the clouds ✈️</div>
+        <h1>Your Journey</h1>
+        <div class="hero-gradient">Starts Here</div>
+        <p>Find the perfect flight, choose your favorite seat, and let us take care of the rest. Because every great story begins with a journey.</p>
+    </div>
+
+    <!-- Search Container -->
+    <div class="search-container">
+        <form class="search-form" action="/flights/search" method="POST">
+            <div class="form-group">
+                <label>📍 From</label>
+                <input type="text" name="origin" placeholder="New York" required>
+            </div>
+
+            <div class="form-group">
+                <label>📍 To</label>
+                <input type="text" name="destination" placeholder="Los Angeles" required>
+            </div>
+
+            <div class="form-group">
+                <label>📅 Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>👥 Passengers</label>
+                <input type="number" name="passengers" value="1" min="1" max="9" required>
+            </div>
+
+            <button type="submit" class="search-btn">🔍 Find Your Perfect Flight</button>
+        </form>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature-text">
+            🌍 Connecting you to over 500 destinations worldwide
+        </div>
+    </div>
+
+    <!-- Login Call to Action -->
+    <div class="login-section">
+        <h2 style="margin-bottom: 1rem; color: #2d3748;">Already have an account?</h2>
+        <a href="/login" class="login-btn">Sign In to View Your Bookings</a>
+    </div>
+</body>
+</html>
